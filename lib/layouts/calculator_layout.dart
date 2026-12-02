@@ -44,6 +44,8 @@ class CalculatorLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final keypadPadding = isScientific ? 4.0 : 6.0;
+
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -72,16 +74,17 @@ class CalculatorLayout extends StatelessWidget {
                 ],
               ),
               Expanded(
-                flex: 4,
+                flex: isScientific ? 2 : 4,
                 child: CalculatorDisplay(
                   expression: expression,
                   value: value,
                   preview: preview,
                   isResult: isResult,
+                  isCompact: isScientific,
                 ),
               ),
               Expanded(
-                flex: 6,
+                flex: isScientific ? 8 : 6,
                 child: Column(
                   children: [
                     for (final row in _rows)
@@ -91,7 +94,7 @@ class CalculatorLayout extends StatelessWidget {
                             for (final key in row)
                               Expanded(
                                 child: Padding(
-                                  padding: const EdgeInsets.all(6),
+                                  padding: EdgeInsets.all(keypadPadding),
                                   child: CalculatorButton(
                                     label: key,
                                     onPressed: () => onKeyPressed(key),
@@ -107,7 +110,7 @@ class CalculatorLayout extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Padding(
-                              padding: const EdgeInsets.all(6),
+                              padding: EdgeInsets.all(keypadPadding),
                               child: CalculatorButton(
                                 label: '+/−',
                                 onPressed: () => onKeyPressed('+/−'),
@@ -117,7 +120,7 @@ class CalculatorLayout extends StatelessWidget {
                           for (final key in ['0', ',', '='])
                             Expanded(
                               child: Padding(
-                                padding: const EdgeInsets.all(6),
+                                padding: EdgeInsets.all(keypadPadding),
                                 child: CalculatorButton(
                                   label: key,
                                   onPressed: () => onKeyPressed(key),

@@ -107,7 +107,7 @@ class CalculatorButton extends StatelessWidget {
                             'AC' => 23,
                             '+/−' => 23,
                             'sin' || 'cos' || 'tan' || 'ln' || 'log' || '1/x' =>
-                              18,
+                              20,
                             _ => 30,
                           },
                           fontWeight: FontWeight.w500,

@@ -7,6 +7,7 @@ class CalculatorDisplay extends StatelessWidget {
     required this.value,
     required this.preview,
     required this.isResult,
+    this.isCompact = false,
     super.key,
   });
 
@@ -14,13 +15,19 @@ class CalculatorDisplay extends StatelessWidget {
   final String value;
   final String? preview;
   final bool isResult;
+  final bool isCompact;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 8, 4, 28),
+        padding: EdgeInsets.fromLTRB(
+          8,
+          isCompact ? 0 : 8,
+          4,
+          isCompact ? 0 : 28,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -33,14 +40,14 @@ class CalculatorDisplay extends StatelessWidget {
                 maxLines: 1,
                 textAlign: TextAlign.right,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   color: CalculatorColors.text,
-                  fontSize: 18,
+                  fontSize: isCompact ? 14 : 18,
                   fontWeight: FontWeight.w500,
                 ),
               ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: isCompact ? 2 : 4),
             AnimatedScale(
               scale: isResult ? 1.08 : 1,
               duration: const Duration(milliseconds: 260),
@@ -72,8 +79,8 @@ class CalculatorDisplay extends StatelessWidget {
                   key: const ValueKey('calculator_display'),
                   maxLines: 1,
                   textAlign: TextAlign.right,
-                  style: const TextStyle(
-                    fontSize: 58,
+                  style: TextStyle(
+                    fontSize: isCompact ? 38 : 58,
                     fontWeight: FontWeight.w500,
                     letterSpacing: -1.5,
                   ),

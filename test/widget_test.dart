@@ -184,12 +184,19 @@ void main() {
 
   testWidgets('muestra la ciencia en un modo separado', (tester) async {
     await tester.pumpWidget(const CalculatorApp());
+    final standardButtonHeight = tester
+        .getSize(find.byKey(const ValueKey('calculator_key_7')))
+        .height;
 
     await tester.tap(
       find.byKey(const ValueKey('calculator_scientific_button')),
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('calculator_key_sin')), findsOneWidget);
+    final scientificButtonHeight = tester
+        .getSize(find.byKey(const ValueKey('calculator_key_7')))
+        .height;
+    expect(scientificButtonHeight, greaterThan(standardButtonHeight));
 
     await tapKey(tester, '3');
     await tapKey(tester, '0');
